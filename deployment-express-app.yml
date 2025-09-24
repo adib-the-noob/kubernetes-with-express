@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: express-kube-deployment
+  labels:
+    app: express-kube-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: express-kube-app 
+  template:
+    metadata:
+      labels:
+        app: express-kube-app
+    spec:
+      containers:
+      - name: express-kube-app
+        image: adibthenoob/express-kube:v2
+        ports:
+        - containerPort: 5000
+

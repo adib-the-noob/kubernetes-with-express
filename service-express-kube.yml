@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-express-kube
+spec:
+  selector:
+    app: express-kube-app   # ✅ must match Deployment's .spec.template.metadata.labels
+  ports:
+    - protocol: TCP
+      port: 8080        # external port
+      targetPort: 5000 # port inside pod (Express app)
+  type: LoadBalancer
